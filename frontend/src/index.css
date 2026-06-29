@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #000000;
+  color: #d8d8d8;
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080808;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #242424;
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3a3a3a;
+}
+
+@layer components {
+  .forge-card {
+    @apply bg-forge-surface border border-forge-border rounded-sm p-4;
+  }
+
+  .forge-label {
+    @apply text-[10px] text-forge-dim uppercase tracking-widest;
+  }
+
+  .forge-value {
+    @apply text-xl font-light text-forge-text;
+  }
+
+  .forge-btn {
+    @apply px-3 py-1.5 text-[10px] tracking-widest border border-forge-border
+           text-forge-dim hover:border-forge-accent hover:text-forge-accent
+           transition-colors duration-150 rounded-sm cursor-pointer bg-transparent
+           disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+
+  .forge-btn-danger {
+    @apply forge-btn hover:border-forge-red hover:text-forge-red;
+  }
+}

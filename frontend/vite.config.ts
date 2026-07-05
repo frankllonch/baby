@@ -12,7 +12,13 @@ export default defineConfig({
   server: {
     port: 5173,
     proxy: {
-      '/api': 'http://localhost:8000',
+      // All /api requests (REST + WebSocket) are proxied to the backend.
+      // The `ws: true` flag enables WebSocket proxy for the metrics stream.
+      '/api': {
+        target: 'http://localhost:8000',
+        changeOrigin: true,
+        ws: true,
+      },
     },
   },
 })

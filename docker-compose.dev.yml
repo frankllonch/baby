@@ -1,0 +1,46 @@
+---
+# Development compose only.
+# Production runs natively on macOS via scripts/dev.sh (see docs/architecture.md).
+#
+# NOTE: psutil metrics inside Docker reflect container state, not the host machine.
+# For accurate system monitoring, run the backend natively.
+#
+# Usage:
+#   docker compose -f docker-compose.dev.yml up
+#
+version: "3.9"
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+    environment:
+      baby_ENV: dev
+      baby_DEBUG: "true"
+      baby_LOG_LEVEL: DEBUG
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/diagnostics/info"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  frontend:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.frontend
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules  # prevent host node_modules from shadowing container's
+    environment:
+      VITE_API_BASE_URL: "http://localhost:8000"
+    depends_on:
+      - backend
+    restart: unless-stopped

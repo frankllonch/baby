@@ -32,7 +32,7 @@ export default function AnalogGauge({ value, max = 100, label, unit = '%', size 
   const needleAngle = START + filled
   const needle = pt(needleAngle, trackR * 0.88)
 
-  const strokeColor = pct > 0.85 ? '#ef4444' : pct > 0.65 ? '#f59e0b' : '#d8d8d8'
+  const strokeColor = pct > 0.85 ? '#ef4444' : pct > 0.65 ? '#f59e0b' : '#ffffff'
   const displayVal = value >= 10 ? value.toFixed(0) : value.toFixed(1)
 
   return (
@@ -90,14 +90,14 @@ export default function AnalogGauge({ value, max = 100, label, unit = '%', size 
           x={r} y={r + r * 0.38}
           textAnchor="middle"
           fontSize={size * 0.115}
-          fill="#d8d8d8"
+          fill="#ffffff"
           fontWeight={300}
-          fontFamily="JetBrains Mono, monospace"
+          fontFamily="Inter, system-ui, sans-serif"
         >
           {displayVal}{unit}
         </text>
       </svg>
-      <div className="forge-label">{label}</div>
+      <div className="baby-label">{label}</div>
     </div>
   )
 }

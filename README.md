@@ -1,4 +1,4 @@
-# Forge — Developer Dashboard
+# baby — Developer Dashboard
 
 Mission Control for developers. A modern macOS dashboard combining htop, Activity Monitor, Homebrew management, Docker maintenance, and developer tooling.
 

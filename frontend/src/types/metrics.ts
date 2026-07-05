@@ -38,6 +38,7 @@ export interface BatteryMetrics {
   time_left: number | null
   power_plugged: boolean | null
   cycle_count: number | null
+  power_source: 'battery' | 'ac' | null
 }
 
 export interface GpuMetrics {
@@ -52,6 +53,7 @@ export interface ProcessInfo {
   name: string
   cpu_percent: number
   memory_mb: number
+  memory_percent: number
   status: string
   username: string
   runtime_seconds: number | null
@@ -66,4 +68,5 @@ export interface MetricsSnapshot {
   battery: BatteryMetrics
   gpu: GpuMetrics
   processes: ProcessInfo[]
+  processes_by_mem: ProcessInfo[]
 }

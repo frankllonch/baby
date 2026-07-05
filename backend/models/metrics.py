@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from pydantic import BaseModel
 
 
@@ -41,6 +43,7 @@ class BatteryMetrics(BaseModel):
     time_left: float | None
     power_plugged: bool | None
     cycle_count: int | None
+    power_source: str | None = None  # "battery" | "ac" | None
 
 
 class GpuMetrics(BaseModel):

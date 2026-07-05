@@ -13,10 +13,21 @@
 body {
   margin: 0;
   background: #000000;
-  color: #d8d8d8;
-  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  color: #ffffff;
+  font-family: 'Inter Variable', 'Inter', system-ui, -apple-system, sans-serif;
+  font-weight: 475;
   -webkit-font-smoothing: antialiased;
   overflow: hidden;
+}
+
+/* Keep small utility text at a legible weight */
+.text-\[8px\], .text-\[9px\], .text-\[10px\], .text-\[11px\] {
+  font-weight: 5000;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
 }
 
 ::-webkit-scrollbar {
@@ -25,39 +36,39 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #080808;
+  background: #000000;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #242424;
+  background: rgba(255, 255, 255, 0.15);
   border-radius: 2px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #3a3a3a;
+  background: rgba(255, 255, 255, 0.3);
 }
 
 @layer components {
-  .forge-card {
-    @apply bg-forge-surface border border-forge-border rounded-sm p-4;
+  .baby-card {
+    @apply bg-black border border-white/20 rounded-sm p-4;
   }
 
-  .forge-label {
-    @apply text-[10px] text-forge-dim uppercase tracking-widest;
+  .baby-label {
+    @apply text-[10px] text-white font-semibold uppercase tracking-widest;
   }
 
-  .forge-value {
-    @apply text-xl font-light text-forge-text;
+  .baby-value {
+    @apply text-xl font-normal text-white tabular-nums;
   }
 
-  .forge-btn {
-    @apply px-3 py-1.5 text-[10px] tracking-widest border border-forge-border
-           text-forge-dim hover:border-forge-accent hover:text-forge-accent
+  .baby-btn {
+    @apply px-3 py-1.5 text-[10px] tracking-widest border border-white/30
+           text-white hover:border-white hover:text-white
            transition-colors duration-150 rounded-sm cursor-pointer bg-transparent
-           disabled:opacity-40 disabled:cursor-not-allowed;
+           disabled:opacity-30 disabled:cursor-not-allowed;
   }
 
-  .forge-btn-danger {
-    @apply forge-btn hover:border-forge-red hover:text-forge-red;
+  .baby-btn-danger {
+    @apply baby-btn hover:border-baby-red hover:text-baby-red;
   }
 }

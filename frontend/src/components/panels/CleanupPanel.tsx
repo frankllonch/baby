@@ -61,36 +61,36 @@ export default function CleanupPanel() {
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-      <div className="forge-card space-y-1.5">
-        <div className="forge-label mb-4">ACTIONS</div>
+      <div className="baby-card space-y-1.5">
+        <div className="baby-label mb-4">ACTIONS</div>
         {ACTIONS.map((action) => (
           <div key={action.id}>
             {confirm?.id === action.id && (
-              <div className="mb-1.5 text-[10px] tracking-widest border border-forge-amber/40 rounded-sm px-3 py-2 flex items-center justify-between text-forge-amber">
+              <div className="mb-1.5 text-[10px] tracking-widest border border-baby-amber/40 rounded-sm px-3 py-2 flex items-center justify-between text-baby-amber">
                 <span>CONFIRM DESTRUCTIVE ACTION?</span>
                 <div className="flex gap-2">
-                  <button className="forge-btn-danger" onClick={() => run(action)}>CONFIRM</button>
-                  <button className="forge-btn" onClick={() => setConfirm(null)}>CANCEL</button>
+                  <button className="baby-btn-danger" onClick={() => run(action)}>CONFIRM</button>
+                  <button className="baby-btn" onClick={() => setConfirm(null)}>CANCEL</button>
                 </div>
               </div>
             )}
             <button
-              className={`w-full text-left flex items-center justify-between forge-btn ${action.dangerous ? 'hover:border-forge-red hover:text-forge-red' : ''}`}
+              className={`w-full text-left flex items-center justify-between baby-btn ${action.dangerous ? 'hover:border-baby-red hover:text-baby-red' : ''}`}
               disabled={loading === action.id}
               onClick={() => run(action)}
             >
               <span>{action.label}</span>
-              {loading === action.id && <span className="text-forge-dim animate-pulse">RUNNING...</span>}
+              {loading === action.id && <span className="text-baby-dim animate-pulse">RUNNING...</span>}
             </button>
           </div>
         ))}
       </div>
 
-      <div className="forge-card">
-        <div className="forge-label mb-4">OPERATION LOG</div>
+      <div className="baby-card">
+        <div className="baby-label mb-4">OPERATION LOG</div>
         <div className="space-y-2 max-h-96 overflow-auto">
           {results.length === 0 && (
-            <div className="text-forge-dim text-[10px] tracking-widest text-center py-10">NO OPERATIONS YET</div>
+            <div className="text-baby-dim text-[10px] tracking-widest text-center py-10">NO OPERATIONS YET</div>
           )}
           <AnimatePresence initial={false}>
             {results.map((r, i) => (
@@ -99,15 +99,15 @@ export default function CleanupPanel() {
                 initial={{ opacity: 0, y: -6 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0 }}
-                className={`text-[11px] border rounded-sm p-3 ${r.success ? 'border-forge-border' : 'border-forge-red/30'}`}
+                className={`text-[11px] border rounded-sm p-3 ${r.success ? 'border-baby-border' : 'border-baby-red/30'}`}
               >
                 <div className="flex items-center justify-between mb-1">
-                  <span className="tracking-widest text-forge-text">{r.operation}</span>
-                  <span className={r.success ? 'text-forge-green' : 'text-forge-red'}>{r.success ? '✓' : '✗'}</span>
+                  <span className="tracking-widest text-baby-text">{r.operation}</span>
+                  <span className={r.success ? 'text-baby-green' : 'text-baby-red'}>{r.success ? '✓' : '✗'}</span>
                 </div>
-                <div className="text-forge-dim">{r.message}</div>
+                <div className="text-baby-dim">{r.message}</div>
                 {r.reclaimed_bytes !== null && r.reclaimed_bytes > 0 && (
-                  <div className="text-forge-green mt-1 text-[10px]">↓ {fmtBytes(r.reclaimed_bytes)} reclaimed</div>
+                  <div className="text-baby-green mt-1 text-[10px]">↓ {fmtBytes(r.reclaimed_bytes)} reclaimed</div>
                 )}
               </motion.div>
             ))}

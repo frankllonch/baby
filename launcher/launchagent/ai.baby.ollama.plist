@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Baby — Ollama LaunchAgent
+  Keeps Ollama serving automatically at login.
+
+  Use this ONLY if you installed Ollama via Homebrew (brew install ollama).
+  If you installed the official Ollama.app from ollama.com, it manages its
+  own LaunchAgent — do not install this one.
+
+  Install:   scripts/setup_ollama.sh
+  Uninstall: scripts/setup_ollama.sh --uninstall
+
+  Logs:
+    ~/Library/Logs/ai.baby.ollama.stdout.log
+    ~/Library/Logs/ai.baby.ollama.stderr.log
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>ai.baby.ollama</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>OLLAMA_BIN</string>
+        <string>serve</string>
+    </array>
+
+    <key>RunAtLoad</key>
+    <true/>
+
+    <key>KeepAlive</key>
+    <true/>
+
+    <key>ThrottleInterval</key>
+    <integer>10</integer>
+
+    <key>StandardOutPath</key>
+    <string>baby_HOME_DIR/Library/Logs/ai.baby.ollama.stdout.log</string>
+    <key>StandardErrorPath</key>
+    <string>baby_HOME_DIR/Library/Logs/ai.baby.ollama.stderr.log</string>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+        <!-- Bind to localhost only — not exposed to the network -->
+        <key>OLLAMA_HOST</key>
+        <string>127.0.0.1:11434</string>
+    </dict>
+</dict>
+</plist>

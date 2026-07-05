@@ -51,36 +51,36 @@ export default function HomebrewPanel() {
     <div className="space-y-4">
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {stats.map(({ label, value }) => (
-          <div key={label} className="forge-card">
-            <div className="forge-label">{label}</div>
-            <div className="forge-value mt-1">{loading ? '…' : (value ?? '—')}</div>
+          <div key={label} className="baby-card">
+            <div className="baby-label">{label}</div>
+            <div className="baby-value mt-1">{loading ? '…' : (value ?? '—')}</div>
           </div>
         ))}
       </div>
 
-      <div className="forge-card">
-        <div className="forge-label mb-4">ACTIONS</div>
+      <div className="baby-card">
+        <div className="baby-label mb-4">ACTIONS</div>
         <div className="flex gap-2 flex-wrap">
-          <button className="forge-btn" onClick={() => runAction('/api/homebrew/update',  'brew update')}>UPDATE</button>
-          <button className="forge-btn" onClick={() => runAction('/api/homebrew/upgrade', 'brew upgrade')}>UPGRADE</button>
-          <button className="forge-btn" onClick={() => runAction('/api/homebrew/cleanup', 'brew cleanup')}>CLEANUP</button>
-          <button className="forge-btn" onClick={load}>REFRESH</button>
+          <button className="baby-btn" onClick={() => runAction('/api/homebrew/update',  'brew update')}>UPDATE</button>
+          <button className="baby-btn" onClick={() => runAction('/api/homebrew/upgrade', 'brew upgrade')}>UPGRADE</button>
+          <button className="baby-btn" onClick={() => runAction('/api/homebrew/cleanup', 'brew cleanup')}>CLEANUP</button>
+          <button className="baby-btn" onClick={load}>REFRESH</button>
         </div>
         {actionOutput && (
-          <pre className="mt-4 text-[10px] text-forge-dim bg-black border border-forge-border rounded-sm p-3 max-h-44 overflow-auto whitespace-pre-wrap">
+          <pre className="mt-4 text-[10px] text-baby-dim bg-black border border-baby-border rounded-sm p-3 max-h-44 overflow-auto whitespace-pre-wrap">
             {actionOutput}
           </pre>
         )}
       </div>
 
       {data && data.outdated.length > 0 && (
-        <div className="forge-card">
-          <div className="forge-label mb-3">OUTDATED</div>
+        <div className="baby-card">
+          <div className="baby-label mb-3">OUTDATED</div>
           <div className="space-y-0.5 max-h-60 overflow-auto">
             {data.outdated.map((pkg, i) => (
-              <div key={i} className="text-[11px] flex items-center gap-3 py-1.5 border-b border-forge-border/30">
-                <span className="text-forge-text flex-1">{pkg.name}</span>
-                <span className="text-forge-dim">
+              <div key={i} className="text-[11px] flex items-center gap-3 py-1.5 border-b border-baby-border/30">
+                <span className="text-baby-text flex-1">{pkg.name}</span>
+                <span className="text-baby-dim">
                   {pkg.installed_versions?.join(', ') ?? '?'} → {pkg.current_version ?? '?'}
                 </span>
               </div>

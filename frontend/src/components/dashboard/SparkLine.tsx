@@ -6,7 +6,7 @@ interface Props {
   height?: number
 }
 
-export default function SparkLine({ data, color = '#d8d8d8', height = 36 }: Props) {
+export default function SparkLine({ data, color = '#ffffff', height = 36 }: Props) {
   const chartData = data.map((v) => ({ v }))
   return (
     <ResponsiveContainer width="100%" height={height}>

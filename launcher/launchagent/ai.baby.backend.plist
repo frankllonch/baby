@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Baby — macOS LaunchAgent
+  Starts the baby backend automatically at login.
+
+  Install:   scripts/install_login_item.sh
+  Uninstall: scripts/install_login_item.sh --uninstall
+
+  The backend serves on http://127.0.0.1:8000.
+  Open http://localhost:5173 in a browser (or the Tauri app) to use the dashboard.
+
+  Logs:
+    ~/Library/Logs/ai.baby.backend.stdout.log
+    ~/Library/Logs/ai.baby.backend.stderr.log
+-->
+<plist version="1.0">
+<dict>
+    <!-- Label must match the filename (minus .plist) -->
+    <key>Label</key>
+    <string>ai.baby.backend</string>
+
+    <!--
+      ProgramArguments: runs the backend via the project virtual environment.
+      baby_INSTALL_DIR is substituted by install_login_item.sh at install time.
+    -->
+    <key>ProgramArguments</key>
+    <array>
+        <string>baby_INSTALL_DIR/backend/.venv/bin/uvicorn</string>
+        <string>main:app</string>
+        <string>--host</string>
+        <string>127.0.0.1</string>
+        <string>--port</string>
+        <string>8000</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>baby_INSTALL_DIR/backend</string>
+
+    <!-- Start at login -->
+    <key>RunAtLoad</key>
+    <true/>
+
+    <!-- Restart on crash -->
+    <key>KeepAlive</key>
+    <true/>
+
+    <!-- Throttle restarts to avoid tight loops on failure -->
+    <key>ThrottleInterval</key>
+    <integer>10</integer>
+
+    <key>StandardOutPath</key>
+    <string>baby_HOME_DIR/Library/Logs/ai.baby.backend.stdout.log</string>
+    <key>StandardErrorPath</key>
+    <string>baby_HOME_DIR/Library/Logs/ai.baby.backend.stderr.log</string>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>baby_ENV</key>
+        <string>prod</string>
+        <key>baby_LOG_LEVEL</key>
+        <string>INFO</string>
+    </dict>
+</dict>
+</plist>

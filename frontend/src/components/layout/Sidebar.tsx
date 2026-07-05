@@ -10,10 +10,10 @@ const NAV = [
 
 export default function Sidebar() {
   return (
-    <aside className="w-44 flex-shrink-0 bg-forge-surface border-r border-forge-border flex flex-col py-5">
+    <aside className="w-44 flex-shrink-0 bg-baby-surface border-r border-baby-border flex flex-col py-5">
       <div className="px-4 mb-7">
-        <div className="text-xs font-medium text-forge-text tracking-[0.2em]">FORGE</div>
-        <div className="text-[9px] text-forge-dim tracking-widest mt-0.5">DEV DASHBOARD</div>
+        <div className="text-xs font-medium text-baby-text tracking-[0.2em]">baby</div>
+        <div className="text-[9px] text-baby-dim tracking-widest mt-0.5">DEV DASHBOARD</div>
       </div>
 
       <nav className="flex-1 space-y-0.5 px-2">
@@ -24,8 +24,8 @@ export default function Sidebar() {
             className={({ isActive }) =>
               `flex items-center gap-3 px-3 py-2 text-[10px] tracking-widest transition-all duration-150 rounded-sm ${
                 isActive
-                  ? 'text-forge-accent bg-forge-muted border-l-2 border-white pl-2.5'
-                  : 'text-forge-dim hover:text-forge-text hover:bg-forge-muted/50'
+                  ? 'text-baby-accent bg-baby-muted border-l-2 border-white pl-2.5'
+                  : 'text-baby-dim hover:text-baby-text hover:bg-baby-muted/50'
               }`
             }
           >
@@ -35,8 +35,8 @@ export default function Sidebar() {
         ))}
       </nav>
 
-      <div className="px-4 pt-4 border-t border-forge-border">
-        <div className="text-[9px] text-forge-dim tracking-widest">v0.1.0</div>
+      <div className="px-4 pt-4 border-t border-baby-border">
+        <div className="text-[9px] text-baby-dim tracking-widest">v0.1.0</div>
       </div>
     </aside>
   )

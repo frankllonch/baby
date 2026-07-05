@@ -56,50 +56,50 @@ export default function DockerPanel() {
   return (
     <div className="space-y-4">
       <div className="grid grid-cols-2 gap-4">
-        <div className="forge-card">
-          <div className="forge-label">CONTAINERS</div>
-          <div className="forge-value mt-1">{containers.length}</div>
-          <div className="text-[10px] text-forge-dim mt-1">{running} running</div>
+        <div className="baby-card">
+          <div className="baby-label">CONTAINERS</div>
+          <div className="baby-value mt-1">{containers.length}</div>
+          <div className="text-[10px] text-baby-dim mt-1">{running} running</div>
         </div>
-        <div className="forge-card">
-          <div className="forge-label">IMAGES</div>
-          <div className="forge-value mt-1">{images.length}</div>
+        <div className="baby-card">
+          <div className="baby-label">IMAGES</div>
+          <div className="baby-value mt-1">{images.length}</div>
         </div>
       </div>
 
-      <div className="forge-card">
+      <div className="baby-card">
         <div className="flex items-center justify-between mb-4">
-          <div className="forge-label">CONTAINERS</div>
+          <div className="baby-label">CONTAINERS</div>
           <div className="flex gap-2">
-            <button className="forge-btn" onClick={load} disabled={loading}>REFRESH</button>
-            <button className="forge-btn-danger" onClick={prune} disabled={!!actionLoading}>
+            <button className="baby-btn" onClick={load} disabled={loading}>REFRESH</button>
+            <button className="baby-btn-danger" onClick={prune} disabled={!!actionLoading}>
               {actionLoading === 'prune' ? 'PRUNING...' : 'PRUNE ALL'}
             </button>
           </div>
         </div>
         <div className="space-y-0.5 max-h-72 overflow-auto">
           {containers.map((c) => (
-            <div key={c.ID} className="flex items-center gap-3 text-[11px] py-2 border-b border-forge-border/30">
+            <div key={c.ID} className="flex items-center gap-3 text-[11px] py-2 border-b border-baby-border/30">
               <motion.span
-                className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${c.State === 'running' ? 'bg-forge-green' : 'bg-forge-muted'}`}
+                className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${c.State === 'running' ? 'bg-baby-green' : 'bg-baby-muted'}`}
                 animate={c.State === 'running' ? { opacity: [1, 0.3, 1] } : {}}
                 transition={{ repeat: Infinity, duration: 2 }}
               />
-              <span className="text-forge-text flex-1 truncate">{c.Names}</span>
-              <span className="text-forge-dim flex-1 truncate">{c.Image}</span>
+              <span className="text-baby-text flex-1 truncate">{c.Names}</span>
+              <span className="text-baby-dim flex-1 truncate">{c.Image}</span>
               <div className="flex gap-1 flex-shrink-0">
                 {c.State !== 'running' && (
-                  <button className="forge-btn py-0.5 text-[9px]" onClick={() => containerAction(c.ID, 'start')} disabled={!!actionLoading}>START</button>
+                  <button className="baby-btn py-0.5 text-[9px]" onClick={() => containerAction(c.ID, 'start')} disabled={!!actionLoading}>START</button>
                 )}
                 {c.State === 'running' && (
-                  <button className="forge-btn py-0.5 text-[9px]" onClick={() => containerAction(c.ID, 'stop')} disabled={!!actionLoading}>STOP</button>
+                  <button className="baby-btn py-0.5 text-[9px]" onClick={() => containerAction(c.ID, 'stop')} disabled={!!actionLoading}>STOP</button>
                 )}
-                <button className="forge-btn py-0.5 text-[9px]" onClick={() => containerAction(c.ID, 'restart')} disabled={!!actionLoading}>RESTART</button>
+                <button className="baby-btn py-0.5 text-[9px]" onClick={() => containerAction(c.ID, 'restart')} disabled={!!actionLoading}>RESTART</button>
               </div>
             </div>
           ))}
           {!loading && containers.length === 0 && (
-            <div className="text-forge-dim text-[10px] tracking-widest text-center py-10">NO CONTAINERS</div>
+            <div className="text-baby-dim text-[10px] tracking-widest text-center py-10">NO CONTAINERS</div>
           )}
         </div>
       </div>

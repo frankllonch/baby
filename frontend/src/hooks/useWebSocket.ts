@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { config } from '@/config'
 
 interface Options {
   onMessage: (data: unknown) => void
@@ -30,7 +31,7 @@ export function useWebSocket(url: string, opts: Options) {
 
       ws.onclose = () => {
         optsRef.current.onDisconnect?.()
-        if (active) reconnectRef.current = setTimeout(connect, 2000)
+        if (active) reconnectRef.current = setTimeout(connect, config.ws.reconnectDelayMs)
       }
 
       ws.onerror = () => ws.close()

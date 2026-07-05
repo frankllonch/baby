@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import psutil
 import time
 from models.metrics import NetworkMetrics

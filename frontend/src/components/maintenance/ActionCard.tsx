@@ -98,7 +98,7 @@ export default function ActionCard({ capability, onExecuted }: Props) {
                 onClick={handlePreview}
                 disabled={isUnavailable}
               >
-                PREVIEW
+                Preview
               </button>
             </div>
           </motion.div>
@@ -124,7 +124,7 @@ export default function ActionCard({ capability, onExecuted }: Props) {
             className="flex flex-col gap-2.5 text-[11px]"
           >
             {/* Command */}
-            <div className="font-mono text-[10px] text-baby-dim bg-baby-muted/50 px-2 py-1 rounded-sm border border-baby-border/50">
+            <div className="baby-box font-mono text-[10px] text-baby-dim bg-baby-muted/50 px-2 py-1">
               $ {preview.command_display}
             </div>
 
@@ -148,7 +148,7 @@ export default function ActionCard({ capability, onExecuted }: Props) {
 
             {/* Warning */}
             {preview.warning && (
-              <div className="text-[10px] text-baby-amber/80 border border-baby-amber/20 px-2 py-1.5 rounded-sm">
+              <div className="baby-box text-[10px] text-baby-amber/80 px-2 py-1.5">
                 {preview.warning}
               </div>
             )}
@@ -156,7 +156,7 @@ export default function ActionCard({ capability, onExecuted }: Props) {
             {/* Actions */}
             <div className="flex gap-2 pt-1">
               <button className="baby-btn flex-1 text-center" onClick={reset}>
-                CANCEL
+                Cancel
               </button>
               <button
                 className={`flex-1 text-center ${capability.is_destructive ? 'baby-btn-danger' : 'baby-btn'}`}
@@ -175,7 +175,7 @@ export default function ActionCard({ capability, onExecuted }: Props) {
             className="flex-1 flex items-center justify-center"
           >
             <span className="text-[10px] text-baby-dim tracking-widest animate-pulse">
-              RUNNING...
+              Running...
             </span>
           </motion.div>
         )}
@@ -199,27 +199,27 @@ export default function ActionCard({ capability, onExecuted }: Props) {
 
             {/* Space metrics */}
             {result.metrics.recovered_bytes != null && result.metrics.recovered_bytes > 0 && (
-              <div className="text-[10px] border border-baby-green/20 px-2 py-1.5 rounded-sm">
-                <span className="text-baby-dim tracking-widest">RECOVERED </span>
+              <div className="baby-box text-[10px] px-2 py-1.5">
+                <span className="text-baby-dim tracking-widest">Recovered </span>
                 <span className="text-baby-green">{fmtBytes(result.metrics.recovered_bytes)}</span>
               </div>
             )}
             {result.metrics.before_bytes != null && (
               <div className="grid grid-cols-2 gap-2 text-[9px] text-baby-dim">
-                <div>BEFORE <span className="text-baby-text">{fmtBytes(result.metrics.before_bytes)}</span></div>
-                <div>AFTER  <span className="text-baby-text">{fmtBytes(result.metrics.after_bytes)}</span></div>
+                <div>Before <span className="text-baby-text">{fmtBytes(result.metrics.before_bytes)}</span></div>
+                <div>After  <span className="text-baby-text">{fmtBytes(result.metrics.after_bytes)}</span></div>
               </div>
             )}
 
             {/* Output log */}
             {result.output && (
-              <pre className="text-[9px] text-baby-dim bg-baby-muted/30 px-2 py-1.5 rounded-sm max-h-24 overflow-auto leading-relaxed whitespace-pre-wrap border border-baby-border/30">
+              <pre className="baby-box text-[9px] text-baby-dim bg-baby-muted/30 px-2 py-1.5 max-h-24 overflow-auto leading-relaxed whitespace-pre-wrap">
                 {result.output}
               </pre>
             )}
 
             <button className="baby-btn w-full text-center mt-1" onClick={reset}>
-              RESET
+              Reset
             </button>
           </motion.div>
         )}
@@ -230,11 +230,11 @@ export default function ActionCard({ capability, onExecuted }: Props) {
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
             className="flex flex-col gap-2 flex-1"
           >
-            <div className="text-[10px] text-baby-red border border-baby-red/20 px-2 py-1.5 rounded-sm">
+            <div className="baby-box text-[10px] text-baby-red px-2 py-1.5">
               {errMsg ?? 'Unknown error'}
             </div>
             <button className="baby-btn w-full text-center" onClick={reset}>
-              RESET
+              Reset
             </button>
           </motion.div>
         )}

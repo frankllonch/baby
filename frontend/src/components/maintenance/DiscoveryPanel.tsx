@@ -88,7 +88,7 @@ function HugeFoldersPanel() {
       </div>
 
       {error && (
-        <div className="text-[10px] text-baby-red border border-baby-red/20 px-2 py-1.5 rounded-sm">
+        <div className="baby-box text-[10px] text-baby-red px-2 py-1.5">
           {error}
         </div>
       )}
@@ -219,7 +219,7 @@ function DuplicatesPanel() {
       </div>
 
       {error && (
-        <div className="text-[10px] text-baby-red border border-baby-red/20 px-2 py-1.5 rounded-sm">
+        <div className="baby-box text-[10px] text-baby-red px-2 py-1.5">
           {error}
         </div>
       )}
@@ -239,7 +239,7 @@ function DuplicatesPanel() {
               <span className="tabular-nums">{scan.scan_duration_seconds}s</span>
             </div>
             {scan.total_wasted_bytes > 0 && (
-              <div className="text-[10px] border border-baby-amber/20 px-2 py-1.5 rounded-sm">
+              <div className="baby-box text-[10px] px-2 py-1.5">
                 <span className="text-baby-dim">Total wasted: </span>
                 <span className="text-baby-amber">{fmtBytes(scan.total_wasted_bytes)}</span>
               </div>

@@ -11,7 +11,7 @@ function TraceRow({ call, index }: { call: ToolCallRecord; index: number }) {
       initial={{ opacity: 0, x: -4 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{ duration: 0.2, delay: index * 0.05 }}
-      className="flex items-start gap-2 py-1 border-b border-baby-border/20 last:border-0"
+      className="flex items-start gap-2 py-1"
     >
       <span className={[
         'w-1.5 h-1.5 rounded-full mt-1 shrink-0',
@@ -44,8 +44,8 @@ export default function ActionTrace({ calls, running }: Props) {
   if (!running && calls.length === 0) return null
 
   return (
-    <div className="border border-baby-border/30 rounded-sm">
-      <div className="flex items-center gap-2 px-3 py-1.5 border-b border-baby-border/20">
+    <div className="baby-box">
+      <div className="flex items-center gap-2 px-3 py-1.5">
         <span className="text-[9px] tracking-widest text-baby-dim uppercase">Tool Trace</span>
         {running && (
           <span className="text-[8px] text-baby-amber animate-pulse ml-auto">RUNNING...</span>

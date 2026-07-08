@@ -33,7 +33,7 @@ export default function ModelSelector({
 
   if (available.length === 0) {
     return (
-      <div className="border border-baby-border/40 rounded-sm p-3 space-y-2">
+      <div className="baby-box p-3 space-y-2">
         <div className="text-[9px] tracking-widest text-baby-red uppercase">No local AI available</div>
         <p className="text-[9px] text-baby-dim leading-relaxed">
           Start a local model server to use the AI task runner and mail classification.
@@ -74,7 +74,7 @@ export default function ModelSelector({
       {/* Provider + model list */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
         {available.map((p) => (
-          <div key={p.name} className="border border-baby-border/40 rounded-sm p-2 space-y-1">
+          <div key={p.name} className="baby-box p-2 space-y-1">
             <div className="flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-baby-green shrink-0" />
               <span className="text-[9px] tracking-widest text-baby-text uppercase">{p.name}</span>
@@ -114,7 +114,7 @@ export default function ModelSelector({
 
         {/* Unavailable providers (dim, with help) */}
         {unavailable.map((p) => (
-          <div key={p.name} className="border border-baby-border/20 rounded-sm p-2 opacity-40">
+          <div key={p.name} className="baby-box p-2 opacity-40">
             <div className="flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-baby-muted shrink-0" />
               <span className="text-[9px] tracking-widest text-baby-dim uppercase">{p.name}</span>

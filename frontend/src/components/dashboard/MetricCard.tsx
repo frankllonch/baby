@@ -19,7 +19,7 @@ export default function MetricCard({ label, value, subvalue, accent = 'default',
   return (
     <div className="baby-card flex flex-col gap-2 min-w-0">
       <div className="baby-label">{label}</div>
-      <div className={`text-2xl font-normal tracking-tight ${ACCENT[accent]}`}>{value}</div>
+      <div className={`text-2xl font-bold tracking-tight ${ACCENT[accent]}`}>{value}</div>
       {subvalue && <div className="text-[10px] text-baby-dim">{subvalue}</div>}
       {children && <div className="mt-1">{children}</div>}
     </div>

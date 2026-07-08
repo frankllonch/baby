@@ -1,6 +1,5 @@
 import { useMemo } from 'react'
 import Header from '@/components/layout/Header'
-import SectionNav from '@/components/layout/SectionNav'
 import StartupStatus from '@/components/ui/StartupStatus'
 import MonitoringSection from '@/components/sections/MonitoringSection'
 import DockerSection from '@/components/sections/DockerSection'
@@ -114,9 +113,8 @@ function AppShell() {
   return (
     <div className="flex flex-col h-screen bg-baby-bg text-baby-text overflow-hidden">
       <Header />
-      <SectionNav />
       <main className="flex-1 overflow-auto">
-        <div className="max-w-6xl mx-auto p-4 space-y-10">
+        <div className="max-w-12xl mx-auto p-4 space-y-10">
           <StartupStatus />
 
           {/* Python + Node are kept side-by-side when both are adjacent */}

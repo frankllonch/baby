@@ -81,7 +81,7 @@ export default function DockerSection({ data, loading, fetchError, isPinned, onP
                     className="flex items-center gap-3 text-[11px] py-2 border-b border-baby-border/30 last:border-0"
                   >
                     <StatusDot state={c.state} />
-                    <span className="text-baby-text font-medium truncate flex-1">{c.name}</span>
+                    <span className="text-baby-text font-bold truncate flex-1">{c.name}</span>
                     <span className="text-baby-dim truncate flex-1 hidden md:block">{c.image}</span>
                     <span className="text-baby-dim shrink-0 tabular-nums">{c.status}</span>
                   </div>

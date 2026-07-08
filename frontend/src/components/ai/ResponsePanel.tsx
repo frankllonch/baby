@@ -22,16 +22,16 @@ export default function ResponsePanel({ response, error, onReset }: Props) {
       className="space-y-2"
     >
       {error && (
-        <div className="border border-baby-red/30 rounded-sm p-3">
+        <div className="baby-box p-3">
           <div className="text-[9px] tracking-widest text-baby-red uppercase mb-1">Error</div>
           <div className="text-[10px] text-baby-red/80">{error}</div>
         </div>
       )}
 
       {response && (
-        <div className="border border-baby-border rounded-sm">
+        <div className="baby-box">
           {/* Header */}
-          <div className="flex items-center gap-2 px-3 py-1.5 border-b border-baby-border/30">
+          <div className="flex items-center gap-2 px-3 py-1.5">
             <span className="text-[9px] tracking-widest text-baby-dim uppercase">
               {response.provider} / {response.model}
             </span>

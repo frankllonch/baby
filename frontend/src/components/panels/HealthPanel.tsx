@@ -48,13 +48,13 @@ export default function HealthPanel() {
       <div className="baby-card flex items-center gap-10">
         <div>
           <div className="baby-label mb-2">GRADE</div>
-          <div className={`text-7xl font-normal leading-none ${GRADE_COLOR[data.grade] ?? 'text-baby-text'}`}>
+          <div className={`text-7xl font-bold leading-none ${GRADE_COLOR[data.grade] ?? 'text-baby-text'}`}>
             {data.grade}
           </div>
         </div>
         <div>
           <div className="baby-label mb-2">SCORE</div>
-          <div className="text-5xl font-normal text-baby-text">
+          <div className="text-5xl font-bold text-baby-text">
             {data.score}<span className="text-xl text-baby-dim ml-1">/100</span>
           </div>
         </div>

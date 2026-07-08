@@ -71,7 +71,7 @@ function CustomTooltip({ active, payload, label, window }: TooltipProps) {
   if (!entries.length) return null
 
   return (
-    <div className="bg-baby-surface border border-baby-border rounded-sm px-3 py-2 text-[10px] shadow-lg">
+    <div className="bg-black rounded-sm px-3 py-2 text-[10px] shadow-lg">
       <div className="text-baby-dim mb-1.5 tabular-nums">{fmtTs(label, window)}</div>
       {entries.map((p) => {
         const meta = SERIES_META[p.dataKey as SeriesKey]

@@ -66,7 +66,7 @@ export default function CleanupPanel() {
         {ACTIONS.map((action) => (
           <div key={action.id}>
             {confirm?.id === action.id && (
-              <div className="mb-1.5 text-[10px] tracking-widest border border-baby-amber/40 rounded-sm px-3 py-2 flex items-center justify-between text-baby-amber">
+              <div className="baby-box mb-1.5 text-[10px] tracking-widest px-3 py-2 flex items-center justify-between text-baby-amber">
                 <span>CONFIRM DESTRUCTIVE ACTION?</span>
                 <div className="flex gap-2">
                   <button className="baby-btn-danger" onClick={() => run(action)}>CONFIRM</button>
@@ -99,7 +99,7 @@ export default function CleanupPanel() {
                 initial={{ opacity: 0, y: -6 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0 }}
-                className={`text-[11px] border rounded-sm p-3 ${r.success ? 'border-baby-border' : 'border-baby-red/30'}`}
+                className="baby-box text-[11px] p-3"
               >
                 <div className="flex items-center justify-between mb-1">
                   <span className="tracking-widest text-baby-text">{r.operation}</span>

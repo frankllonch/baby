@@ -29,7 +29,7 @@ function fmtTime(s: number | null): string {
 function CpuCores({ perCore }: { perCore: number[] }) {
   return (
     <div className="baby-card">
-      <div className="baby-label mb-3">CPU CORES</div>
+      <div className="baby-label mb-3">CPU cores</div>
       <div className="flex gap-1.5 flex-wrap">
         {perCore.map((pct, i) => {
           const fill = pct > 85 ? '#ef4444' : pct > 60 ? '#f59e0b' : '#ffffff'
@@ -59,7 +59,7 @@ function MemoryDetail() {
 
   return (
     <div className="baby-card space-y-3">
-      <div className="baby-label">MEMORY</div>
+      <div className="baby-label">Memory</div>
       <div className="space-y-2">
         <BarGauge
           label="RAM"
@@ -88,21 +88,21 @@ function NetworkDetail() {
 
   return (
     <div className="baby-card space-y-3">
-      <div className="baby-label">NETWORK</div>
+      <div className="baby-label">Network</div>
       <div className="space-y-2">
         <div className="flex items-center justify-between text-[11px]">
-          <span className="text-baby-dim tracking-widest text-[9px]">↓ RECV</span>
+          <span className="text-baby-dim tracking-widest text-[9px]">↓ Recv</span>
           <span className="text-baby-text tabular-nums">{fmtRate(network.bytes_recv_sec)}</span>
         </div>
         <SparkLine data={recvHistory} height={24} color="#22c55e" />
         <div className="flex items-center justify-between text-[11px] mt-1">
-          <span className="text-baby-dim tracking-widest text-[9px]">↑ SENT</span>
+          <span className="text-baby-dim tracking-widest text-[9px]">↑ Sent</span>
           <span className="text-baby-text tabular-nums">{fmtRate(network.bytes_sent_sec)}</span>
         </div>
         <SparkLine data={sentHistory} height={24} color="rgba(255,255,255,0.35)" />
         {network.connections > 0 && (
           <div className="flex items-center justify-between pt-1">
-            <span className="text-[9px] text-baby-dim tracking-widest">CONNECTIONS</span>
+            <span className="text-[9px] text-baby-dim tracking-widest">Connections</span>
             <span className="text-[10px] text-baby-dim tabular-nums">{network.connections}</span>
           </div>
         )}
@@ -120,7 +120,7 @@ function DiskDetail() {
 
   return (
     <div className="baby-card space-y-3">
-      <div className="baby-label">DISK</div>
+      <div className="baby-label">Disk</div>
       <BarGauge
         label="USED"
         value={disk.percent}
@@ -128,12 +128,12 @@ function DiskDetail() {
       />
       <div className="space-y-2 pt-1">
         <div className="flex items-center justify-between">
-          <span className="text-[9px] text-baby-dim tracking-widest">READ</span>
+          <span className="text-[9px] text-baby-dim tracking-widest">Read</span>
           <span className="text-[10px] text-baby-text tabular-nums">{fmtRate(disk.read_bytes_sec)}</span>
         </div>
         <SparkLine data={readHistory}  height={20} color="#ffffff" />
         <div className="flex items-center justify-between">
-          <span className="text-[9px] text-baby-dim tracking-widest">WRITE</span>
+          <span className="text-[9px] text-baby-dim tracking-widest">Write</span>
           <span className="text-[10px] text-baby-text tabular-nums">{fmtRate(disk.write_bytes_sec)}</span>
         </div>
         <SparkLine data={writeHistory} height={20} color="rgba(255,255,255,0.35)" />
@@ -150,8 +150,8 @@ function BatteryDetail() {
   if (battery.percent === null) {
     return (
       <div className="baby-card flex flex-col justify-center items-center py-6">
-        <div className="baby-label mb-2">BATTERY</div>
-        <div className="text-[10px] text-baby-dim tracking-widest">NOT AVAILABLE</div>
+        <div className="baby-label mb-2">Battery</div>
+        <div className="text-[10px] text-baby-dim tracking-widest">Not available</div>
       </div>
     )
   }
@@ -165,7 +165,7 @@ function BatteryDetail() {
   return (
     <div className="baby-card space-y-3">
       <div className="flex items-center justify-between">
-        <div className="baby-label">BATTERY</div>
+        <div className="baby-label">Battery</div>
         {sourceLabel && (
           <span className={[
             'text-[9px] tracking-widest px-1.5 py-0.5 border rounded-sm',
@@ -254,19 +254,19 @@ export default function Dashboard() {
 
       {/* ── Row 1: Analog gauges ─────────────────────────────────────────── */}
       <div className="baby-card">
-        <div className="baby-label mb-5">SYSTEM STATUS</div>
+        <div className="baby-label mb-5">System status</div>
         <div className="flex items-center justify-around flex-wrap gap-6 pb-1">
           <AnalogGauge value={cpu.total_percent}  label="CPU"    />
-          <AnalogGauge value={memory.percent}     label="MEMORY" />
-          <AnalogGauge value={disk.percent}       label="DISK"   />
+          <AnalogGauge value={memory.percent}     label="Memory" />
+          <AnalogGauge value={disk.percent}       label="Disk"   />
           {hasBattery && (
-            <AnalogGauge value={battery.percent!} label="BATTERY" />
+            <AnalogGauge value={battery.percent!} label="Battery" />
           )}
           {hasGpu && gpu.utilization !== null && (
-            <AnalogGauge value={gpu.utilization * 100} label="GPU" />
+            <AnalogGauge value={gpu.utilization * 100} label="Gpu" />
           )}
           {cpu.temperature !== null && (
-            <AnalogGauge value={cpu.temperature} max={120} label="TEMP" unit="°C" />
+            <AnalogGauge value={cpu.temperature} max={120} label="Temp" unit="°C" />
           )}
         </div>
       </div>
@@ -283,7 +283,7 @@ export default function Dashboard() {
         </MetricCard>
 
         <MetricCard
-          label="MEMORY"
+          label="Memory"
           value={`${memory.percent.toFixed(1)}%`}
           subvalue={`${fmtGiB(memory.used)} / ${fmtGiB(memory.total)}`}
           accent={memory.percent > 85 ? 'red' : memory.percent > 70 ? 'amber' : 'default'}
@@ -300,7 +300,7 @@ export default function Dashboard() {
         </MetricCard>
 
         <MetricCard
-          label="DISK"
+          label="Disk"
           value={`${disk.percent.toFixed(1)}%`}
           subvalue={`R ${fmtRate(disk.read_bytes_sec)}  W ${fmtRate(disk.write_bytes_sec)}`}
           accent={disk.percent > 90 ? 'red' : disk.percent > 75 ? 'amber' : 'default'}

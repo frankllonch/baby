@@ -58,7 +58,7 @@ export default function StartupStatus() {
   if (!hasAnything && !nativeOllamaDown) return null
 
   return (
-    <div className="border border-baby-amber/30 rounded-sm p-3 space-y-2 text-[9px]">
+    <div className="baby-box p-3 space-y-2 text-[9px]">
       <div className="flex items-center justify-between gap-4">
         <span className="text-baby-amber tracking-widest uppercase">Service status</span>
         <div className="flex items-center gap-3">

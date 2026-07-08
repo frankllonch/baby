@@ -31,8 +31,8 @@ function ProviderCard({ p, selectedModel, onSelectModel }: {
 }) {
   return (
     <div className={[
-      'border rounded-sm p-3 space-y-2',
-      p.available ? 'border-baby-border' : 'border-baby-border/30 opacity-50',
+      'baby-box p-3 space-y-2',
+      p.available ? '' : 'opacity-50',
     ].join(' ')}>
       <div className="flex items-center gap-2">
         <span className={[

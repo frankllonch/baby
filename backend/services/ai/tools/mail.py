@@ -22,6 +22,11 @@ logger = logging.getLogger("baby.ai.tools.mail")
 # Count total + unread across all account INBOXes.
 # Uses `mailbox "INBOX" of account` instead of the pseudo `inbox` object
 # which is unreliable when Mail has not been the front app recently.
+# Uses the mailbox's own `unread count` property rather than filtering
+# `messages whose read status is false` — that predicate forces Mail to
+# check every message individually and can take minutes (or blow Mail's
+# own 120s AppleEvent timeout) on large mailboxes, silently zeroing out
+# the whole summary.
 _INBOX_SUMMARY_SCRIPT = """
 tell application "Mail"
     set totalCount to 0
@@ -30,7 +35,7 @@ tell application "Mail"
         try
             set mb to mailbox "INBOX" of acct
             set totalCount to totalCount + (count of messages of mb)
-            set unreadCount to unreadCount + (count of (messages of mb whose read status is false))
+            set unreadCount to unreadCount + (unread count of mb)
         end try
     end repeat
     return (totalCount as string) & "|" & (unreadCount as string)
@@ -48,11 +53,10 @@ end tell
 """
 
 
-def _build_read_script(limit: int) -> str:
-    # Reads the most recent `limit` messages across all account INBOXes.
+def _build_read_script(per_acct: int) -> str:
+    # Reads the most recent `per_acct` messages from *each* account's INBOX.
     # Messages in Mail's AppleScript are indexed oldest-first, so we take
-    # from the end of each mailbox and cap per-account at `limit`.
-    per_acct = max(limit // 2, 10)
+    # from the end of each mailbox.
     return f"""
 tell application "Mail"
     set out to ""
@@ -67,10 +71,10 @@ tell application "Mail"
                 repeat with m in recentMsgs
                     set subj to subject of m as string
                     set sndr to sender of m as string
-                    set rd to read status of m as string
+                    set isReadStr to read status of m as string
                     set dt to date received of m as string
                     set acctName to name of acct as string
-                    set out to out & subj & "|||" & sndr & "|||" & rd & "|||" & dt & "|||" & acctName & "\\n"
+                    set out to out & subj & "|||" & sndr & "|||" & isReadStr & "|||" & dt & "|||" & acctName & "\\n"
                 end repeat
             end if
         end try
@@ -146,9 +150,20 @@ class MailTool(ToolBase):
         }
 
     async def read_inbox(self, limit: int = 50) -> MailInboxSummary:
-        """Read inbox across all Mail accounts — returns most recent `limit` messages."""
-        # Counts across all accounts
-        ok, out = await _osascript(_INBOX_SUMMARY_SCRIPT, timeout=20.0)
+        """
+        Read inbox across all Mail accounts.
+
+        Returns a snapshot of what's currently in each account's INBOX right
+        now (most recent first) — not a "new since last check" feed. `limit`
+        is a per-account floor: at least this many of the latest messages are
+        fetched from *each* account, so a mailbox with few recent messages
+        never crowds out another account's inbox.
+        """
+        # Counts across all accounts. `unread count of mb` is a cached property
+        # (fast even on huge mailboxes) but Mail itself can still be slow to
+        # respond to any AppleEvent while it's busy indexing/syncing in the
+        # background, so allow real headroom rather than a tight timeout.
+        ok, out = await _osascript(_INBOX_SUMMARY_SCRIPT, timeout=45.0)
         total = unread = 0
         if ok and "|" in out:
             parts = out.strip().split("|")
@@ -163,10 +178,11 @@ class MailTool(ToolBase):
         if ok_accts and accts_out.strip():
             mailboxes = [a.strip() for a in accts_out.strip().split(",") if a.strip()]
 
-        # Message details — read most recent per account
+        # Message details — read most recent `per_acct` messages from each account
+        per_acct = max(limit, 50)
         messages: list[MailMessage] = []
         if total > 0:
-            ok_msgs, msgs_out = await _osascript(_build_read_script(limit), timeout=60.0)
+            ok_msgs, msgs_out = await _osascript(_build_read_script(per_acct), timeout=90.0)
             if ok_msgs and msgs_out.strip():
                 for line in msgs_out.strip().splitlines():
                     parts = line.split("|||")
@@ -186,9 +202,11 @@ class MailTool(ToolBase):
                         mailbox=acct,
                     ))
 
-        # Sort newest first — AppleScript returns oldest-first within each account
+        # Sort newest first — AppleScript returns oldest-first within each account.
+        # No global truncation here: each account already contributed at most
+        # `per_acct` messages, so the combined list keeps that per-account floor
+        # intact instead of one busy account crowding out another.
         messages.sort(key=lambda m: m.date_received, reverse=True)
-        messages = messages[:limit]
 
         return MailInboxSummary(
             total=total,

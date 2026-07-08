@@ -67,7 +67,7 @@ export default function HomebrewPanel() {
           <button className="baby-btn" onClick={load}>REFRESH</button>
         </div>
         {actionOutput && (
-          <pre className="mt-4 text-[10px] text-baby-dim bg-black border border-baby-border rounded-sm p-3 max-h-44 overflow-auto whitespace-pre-wrap">
+          <pre className="baby-box mt-4 text-[10px] text-baby-dim bg-black p-3 max-h-44 overflow-auto whitespace-pre-wrap">
             {actionOutput}
           </pre>
         )}

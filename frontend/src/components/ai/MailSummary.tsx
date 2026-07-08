@@ -113,7 +113,7 @@ function MsgRow({ m, label }: { m: MailMessage; label?: MailClassification }) {
 
       <div className="flex-1 min-w-0">
         <div className="flex items-center gap-2 flex-wrap">
-          <span className="text-[10px] text-white font-medium truncate">{m.subject}</span>
+          <span className="text-[10px] text-white font-bold truncate">{m.subject}</span>
           {label && (
             <span className={`text-[8px] px-1 border rounded-sm tracking-widest shrink-0 ${LABEL_STYLE[label.label] ?? LABEL_STYLE.Other}`}>
               {label.label}
@@ -196,7 +196,7 @@ export default function MailSummary({ provider = '', model = '' }: Props) {
         <div className="flex items-center gap-3">
           <span className="baby-label">Mail</span>
           {inbox && inbox.unread > 0 && (
-            <span className="text-[9px] text-baby-blue font-medium">{inbox.unread} unread</span>
+            <span className="text-[9px] text-baby-blue font-bold">{inbox.unread} unread</span>
           )}
           {inbox && inbox.total > 0 && (
             <span className="text-[9px] text-white/30">{inbox.total.toLocaleString()} total</span>

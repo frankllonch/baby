@@ -22,7 +22,7 @@ export default function ProcessTable() {
           <thead>
             <tr className="text-baby-dim border-b border-baby-border">
               {['PROCESS', 'CPU', 'MEM', 'PID', 'TIME', 'USER'].map((h, i) => (
-                <th key={h} className={`py-1 font-normal tracking-widest ${i === 0 ? 'text-left pr-3' : 'text-right pr-3'}`}>
+                <th key={h} className={`py-1 font-bold tracking-widest ${i === 0 ? 'text-left pr-3' : 'text-right pr-3'}`}>
                   {h}
                 </th>
               ))}

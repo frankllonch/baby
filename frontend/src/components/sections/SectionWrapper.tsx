@@ -58,7 +58,7 @@ export default function SectionWrapper({ id, title, status, delay = 0, isPinned,
     >
       {/* Section divider header */}
       <div className="flex items-center gap-3 mb-4">
-        <span className="text-[10px] tracking-[0.25em] text-white font-semibold uppercase shrink-0">
+        <span className="text-[10px] tracking-[0.25em] text-white font-bold shrink-0">
           {title}
         </span>
         {status && (

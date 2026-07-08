@@ -26,7 +26,7 @@ function RepoRow({ repo }: { repo: GitRepoInfo }) {
       <span
         className={`w-1.5 h-1.5 rounded-full shrink-0 ${clean ? 'bg-baby-green' : 'bg-baby-amber'}`}
       />
-      <span className="text-baby-text font-medium w-36 shrink-0 truncate">{repo.name}</span>
+      <span className="text-baby-text font-bold w-36 shrink-0 truncate">{repo.name}</span>
       <span className="text-baby-dim tabular-nums truncate flex-1">
         {repo.branch ?? 'unknown branch'}
       </span>

@@ -85,12 +85,12 @@ export default function ProcessRanking() {
         <table className="w-full text-[11px] border-collapse">
           <thead>
             <tr className="text-baby-dim border-b border-baby-border">
-              <th className="py-1 font-normal tracking-widest text-left pr-3">PROCESS</th>
-              <th className="py-1 font-normal tracking-widest text-right pr-3">CPU</th>
-              <th className="py-1 font-normal tracking-widest text-right pr-3">MEM</th>
-              <th className="py-1 font-normal tracking-widest text-right pr-3 hidden lg:table-cell">MEM%</th>
-              <th className="py-1 font-normal tracking-widest text-right pr-3 hidden md:table-cell">PID</th>
-              <th className="py-1 font-normal tracking-widest text-right hidden md:table-cell">TIME</th>
+              <th className="py-1 font-bold tracking-widest text-left pr-3">PROCESS</th>
+              <th className="py-1 font-bold tracking-widest text-right pr-3">CPU</th>
+              <th className="py-1 font-bold tracking-widest text-right pr-3">MEM</th>
+              <th className="py-1 font-bold tracking-widest text-right pr-3 hidden lg:table-cell">MEM%</th>
+              <th className="py-1 font-bold tracking-widest text-right pr-3 hidden md:table-cell">PID</th>
+              <th className="py-1 font-bold tracking-widest text-right hidden md:table-cell">TIME</th>
             </tr>
           </thead>
           <tbody>

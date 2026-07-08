@@ -32,7 +32,7 @@ export default function AnalogGauge({ value, max = 100, label, unit = '%', size 
   const needleAngle = START + filled
   const needle = pt(needleAngle, trackR * 0.88)
 
-  const strokeColor = pct > 0.85 ? '#ef4444' : pct > 0.65 ? '#f59e0b' : '#ffffff'
+  const strokeColor = pct > 0.85 ? '#ef4444' : pct > 0.65 ? '#f59e0b' : '#000000'
   const displayVal = value >= 10 ? value.toFixed(0) : value.toFixed(1)
 
   return (
@@ -67,7 +67,7 @@ export default function AnalogGauge({ value, max = 100, label, unit = '%', size 
           const p2 = pt(a, inner)
           return (
             <line key={i} x1={p1.x} y1={p1.y} x2={p2.x} y2={p2.y}
-              stroke="#2a2a2a" strokeWidth={i % 5 === 0 ? 2 : 1} />
+              stroke="#ffffff" strokeWidth={i % 5 === 0 ? 2 : 1} />
           )
         })}
 

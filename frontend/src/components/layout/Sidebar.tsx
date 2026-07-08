@@ -1,19 +1,19 @@
 import { NavLink } from 'react-router-dom'
 
 const NAV = [
-  { path: '/dashboard', label: 'DASHBOARD', glyph: '◈' },
-  { path: '/cleanup',   label: 'CLEANUP',   glyph: '◉' },
-  { path: '/homebrew',  label: 'HOMEBREW',  glyph: '⬡' },
-  { path: '/docker',    label: 'DOCKER',    glyph: '◫' },
-  { path: '/health',    label: 'HEALTH',    glyph: '◎' },
+  { path: '/dashboard', label: 'Dashboard', glyph: '◈' },
+  { path: '/cleanup',   label: 'Cleanup',   glyph: '◉' },
+  { path: '/homebrew',  label: 'Homebrew',  glyph: '⬡' },
+  { path: '/docker',    label: 'Docker',    glyph: '◫' },
+  { path: '/health',    label: 'Health',    glyph: '◎' },
 ]
 
 export default function Sidebar() {
   return (
     <aside className="w-44 flex-shrink-0 bg-baby-surface border-r border-baby-border flex flex-col py-5">
       <div className="px-4 mb-7">
-        <div className="text-xs font-medium text-baby-text tracking-[0.2em]">baby</div>
-        <div className="text-[9px] text-baby-dim tracking-widest mt-0.5">DEV DASHBOARD</div>
+        <div className="text-xs font-bold text-baby-text tracking-[0.2em]">baby</div>
+        <div className="text-[9px] text-baby-dim tracking-widest mt-0.5">Dushboard</div>
       </div>
 
       <nav className="flex-1 space-y-0.5 px-2">
